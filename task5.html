@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>To Do List App</title>
+    <style>
+        body{
+            font-family:Arial;
+            background:#eaeaea;
+            padding:20px;
+        }
+        .container{
+            max-width:420px;
+            margin:auto;
+            background:white;
+            padding:15px;
+            border-radius:6px;
+        }
+        input{
+            width:100%;
+            padding:8px;
+            margin-bottom:6px;
+        }
+        button{
+            width:100%;
+            padding:8px;
+            background:#28a745;
+            color:white;
+            border:none;
+            margin-bottom:10px;
+        }
+        .task{
+            display:flex;
+            justify-content:space-between;
+            background:#f2f2f2;
+            padding:6px;
+            margin:4px 0;
+        }
+        .completed{
+            text-decoration:line-through;
+            color:gray;
+        }
+        .task button{
+            background:#dc3545;
+            border:none;
+            color:white;
+            padding:3px 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>To Do List App</h3>
+        <input id="input" placeholder="New task">
+        <button onclick="add()">Add</button>
+        <div id="tasks"></div>
+    </div>
+    <script>
+        function add(){
+            let text=input.value
+            if(text=="")return
+            let d=document.createElement("div")
+            d.className="task"
+            let s=document.createElement("span")
+            s.innerText=text
+            s.onclick=function(){
+                s.classList.toggle("completed")
+            }
+            let b=document.createElement("button")
+            b.innerText="X"
+            b.onclick=function(){
+                d.remove()
+            }
+            d.appendChild(s)
+            d.appendChild(b)
+            tasks.appendChild(d)
+            input.value=""
+        }
+    </script>
+</body>
+</html>
